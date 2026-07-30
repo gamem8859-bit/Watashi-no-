@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend Day, Dibya! ❤️</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6eb 0%, #ffc2d1 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      color: #4a3e3d;
+    }
+
+    /* Container */
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      height: 90vh;
+      max-height: 800px;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    /* Envelope Styles */
+    .envelope-screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      transition: all 0.8s ease;
+    }
+
+    .envelope-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+    }
+
+    .envelope {
+      width: 280px;
+      height: 180px;
+      background-color: #ff85a2;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(255, 133, 162, 0.4);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 100px solid #ff6384;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid #ff9ebb;
+      border-right: 140px solid #ff9ebb;
+      border-bottom: 100px solid #ff7096;
+      border-radius: 0 0 10px 10px;
+      z-index: 2;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 4;
+      width: 45px;
+      height: 45px;
+      background: #e63946;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .tap-hint {
+      margin-top: 30px;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: #d81b60;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Pages Styling */
+    .page-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #fffdfa;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 35px 25px 25px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.5s ease;
+      overflow-y: auto;
+    }
+
+    .page-card.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Plane Animation Effect */
+    .page-card.folding {
+      animation: foldAndFly 1.2s forwards cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes foldAndFly {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+      40% {
+        transform: scale(0.5) rotate(-15deg) skewX(20deg);
+        background: #f8bbd0;
+        border-radius: 50% 0 50% 0;
+      }
+      100% {
+        transform: translate(600px, -600px) scale(0.1) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Page 1 - Letter */
+    .handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      line-height: 1.5;
+      color: #2b1e1e;
+      text-align: center;
+      white-space: pre-line;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    /* Page 2 - Lyrics */
+    .floral-border-container {
+      border: 12px solid transparent;
+      border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='75' viewBox='0 0 100 100'%3E%3Cpath d='M50 20 C40 10 20 20 20 40 C20 60 50 90 50 90 C50 90 80 60 80 40 C80 20 60 10 50 20 Z' fill='%23ff85a2' opacity='0.6'/%3E%3C/svg%3E") 30 round;
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+    }
+
+    .song-title {
+      font-family: 'Sacramento', cursive;
+      font-size: 36px;
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    .lyrics {
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #4a4a4a;
+    }
+
+    /* Page 3 - Flowers Drawing */
+    .drawing-container {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .drawing-title {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      color: #d81b60;
+      margin-bottom: 15px;
+    }
+
+    /* Page 4 - Hanging Photos & Cinnamoroll */
+    .rope-container {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      margin-top: 10px;
+      border-top: 3px dashed #8d6e63;
+      display: flex;
+      justify-content: space-around;
+      padding-top: 15px;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 6px 6px 18px 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-radius: 2px;
+      width: 85px;
+      height: 105px;
+      position: relative;
+      transform: rotate(var(--deg));
+    }
+
+    .polaroid::before {
+      content: '📌';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .cinnamoroll-section {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .poster {
+      background: #fff0f5;
+      border: 2px dashed #ff69b4;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: bold;
+      color: #d81b60;
+      margin-top: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    /* Buttons */
+    .next-btn {
+      background: #ff6b8b;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 107, 139, 0.4);
+      margin: 10px auto 0 auto;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .next-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Final Teddy Bear Animation Screen */
+    .teddy-screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #fffdfa;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+      z-index: 50;
+    }
+
+    .teddy-screen.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .wavy-hand {
+      transform-origin: bottom right;
+      animation: wave 1s infinite alternate ease-in-out;
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(25deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Envelope Opening Screen -->
+    <div class="envelope-screen" id="envelopeScreen" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-seal">❤️</div>
+      </div>
+      <div class="tap-hint">Tap the letter to open ✨</div>
+    </div>
+
+    <!-- Page 1: Letter -->
+    <div class="page-card" id="page1">
+      <div class="handwriting">
+        Happy Girlfriend Day to the cutest girl! 
+
+        You make my whole world feel so impossibly beautiful,
+
+        My cute "hunn", you are without a doubt the most charming, 
+        stunning, and wonderful person.
+
+        I love you so, so, so much!
+        Ummmmahhhhhhhhhh! ❤️💋
+      </div>
+      <button class="next-btn" onclick="nextPage(1)">Next Page ✈️</button>
+    </div>
+
+    <!-- Page 2: Perfect Lyrics -->
+    <div class="page-card" id="page2">
+      <div class="floral-border-container">
+        <div class="song-title">"Perfect" - Ed Sheeran</div>
+        <div class="lyrics">
+          Baby, I'm dancing in the dark<br>
+          With you between my arms<br>
+          Barefoot on the grass<br>
+          Listening to our favourite song...<br><br>
+          When you said you looked a mess,<br>
+          I whispered underneath my breath<br>
+          But you heard it,<br>
+          Darling, you look perfect tonight... ❤️
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextPage(2)">Next Page ✈️</button>
+    </div>
+
+    <!-- Page 3: Hand Made Flower Drawing -->
+    <div class="page-card" id="page3">
+      <div class="drawing-container">
+        <div class="drawing-title">Flowers Just For You 🌸</div>
+        <!-- SVG Handmade Bouquet Drawing -->
+        <svg width="220" height="260" viewBox="0 0 200 240">
+          <!-- Stems -->
+          <path d="M100 210 Q90 150 70 90" stroke="#4caf50" stroke-width="4" fill="none"/>
+          <path d="M100 210 Q100 140 100 80" stroke="#4caf50" stroke-width="4" fill="none"/>
+          <path d="M100 210 Q110 150 130 90" stroke="#4caf50" stroke-width="4" fill="none"/>
+          <!-- Bow Ribbon -->
+          <path d="M100 180 Q85 170 80 185 Q90 195 100 182" fill="#ff4081"/>
+          <path d="M100 180 Q115 170 120 185 Q110 195 100 182" fill="#ff4081"/>
+          <circle cx="100" cy="181" r="5" fill="#f50057"/>
+          <!-- Flower 1 (Left) -->
+          <g transform="translate(70, 90)">
+            <circle cx="-12" cy="0" r="12" fill="#ff80ab"/>
+            <circle cx="12" cy="0" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="-12" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="12" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="0" r="10" fill="#ffd54f"/>
+          </g>
+          <!-- Flower 2 (Center) -->
+          <g transform="translate(100, 75)">
+            <circle cx="-14" cy="0" r="14" fill="#ff4081"/>
+            <circle cx="14" cy="0" r="14" fill="#ff4081"/>
+            <circle cx="0" cy="-14" r="14" fill="#ff4081"/>
+            <circle cx="0" cy="14" r="14" fill="#ff4081"/>
+            <circle cx="0" cy="0" r="11" fill="#ffee58"/>
+          </g>
+          <!-- Flower 3 (Right) -->
+          <g transform="translate(130, 90)">
+            <circle cx="-12" cy="0" r="12" fill="#ff80ab"/>
+            <circle cx="12" cy="0" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="-12" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="12" r="12" fill="#ff80ab"/>
+            <circle cx="0" cy="0" r="10" fill="#ffd54f"/>
+          </g>
+        </svg>
+      </div>
+      <button class="next-btn" onclick="nextPage(3)">Next Page ✈️</button>
+    </div>
+
+    <!-- Page 4: Hanging Photos & Cinnamoroll Poster -->
+    <div class="page-card" id="page4">
+      <div style="text-align: center; font-family: 'Caveat', cursive; font-size: 22px; color: #8d6e63;">
+        Memories on a String ✨
+      </div>
+
+      <!-- Hanging Photos Rope Section -->
+      <div class="rope-container">
+        <div class="polaroid" style="--deg: -6deg;">
+          <img src="9440.jpg" alt="Dibya 1">
+        </div>
+        <div class="polaroid" style="--deg: 4deg;">
+          <img src="9439.jpg" alt="Dibya 2">
+        </div>
+        <div class="polaroid" style="--deg: -3deg;">
+          <img src="9438.jpg" alt="Dibya 3">
+        </div>
+      </div>
+
+      <!-- Cinnamoroll & Poster -->
+      <div class="cinnamoroll-section">
+        <!-- SVG Cinnamoroll Illustration -->
+        <svg width="120" height="90" viewBox="0 0 160 120">
+          <!-- Ears -->
+          <ellipse cx="25" cy="50" rx="25" ry="12" fill="#ffffff" stroke="#e0e0e0" stroke-width="2" transform="rotate(-15, 25, 50)"/>
+          <ellipse cx="135" cy="50" rx="25" ry="12" fill="#ffffff" stroke="#e0e0e0" stroke-width="2" transform="rotate(15, 135, 50)"/>
+          <!-- Body -->
+          <ellipse cx="80" cy="85" rx="30" ry="22" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+          <!-- Head -->
+          <ellipse cx="80" cy="50" rx="40" ry="28" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+          <!-- Eyes -->
+          <ellipse cx="65" cy="48" rx="3.5" ry="5" fill="#4b6584"/>
+          <ellipse cx="95" cy="48" rx="3.5" ry="5" fill="#4b6584"/>
+          <!-- Cheeks -->
+          <ellipse cx="55" cy="55" rx="6" ry="4" fill="#ffb6c1"/>
+          <ellipse cx="105" cy="55" rx="6" ry="4" fill="#ffb6c1"/>
+          <!-- Mouth -->
+          <path d="M 76 56 Q 80 60 84 56" fill="transparent" stroke="#4b6584" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="poster">
+          "I love you Mur kuchu puchu my dibya"
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="finishStory()">Finish ❤️</button>
+    </div>
+
+    <!-- Final Teddy Bear Bye Animation Screen -->
+    <div class="teddy-screen" id="teddyScreen">
+      <!-- SVG Teddy Bear -->
+      <svg width="180" height="200" viewBox="0 0 150 170">
+        <!-- Ears -->
+        <circle cx="40" cy="40" r="18" fill="#b0bec5"/>
+        <circle cx="40" cy="40" r="10" fill="#cfd8dc"/>
+        <circle cx="110" cy="40" r="18" fill="#b0bec5"/>
+        <circle cx="110" cy="40" r="10" fill="#cfd8dc"/>
+        <!-- Body -->
+        <circle cx="75" cy="115" r="40" fill="#b0bec5"/>
+        <circle cx="75" cy="115" r="25" fill="#ffffff"/>
+        <!-- Left Arm (Waving) -->
+        <g class="wavy-hand">
+          <path d="M 40 100 Q 15 75 20 55 Q 32 50 42 80" fill="#b0bec5"/>
+          <circle cx="20" cy="55" r="8" fill="#cfd8dc"/>
+        </g>
+        <!-- Right Arm -->
+        <path d="M 110 100 Q 135 110 130 125 Q 118 130 108 110" fill="#b0bec5"/>
+        <!-- Head -->
+        <circle cx="75" cy="55" r="32" fill="#b0bec5"/>
+        <!-- Snout -->
+        <ellipse cx="75" cy="62" rx="14" ry="10" fill="#ffffff"/>
+        <ellipse cx="75" cy="58" rx="5" ry="3.5" fill="#37474f"/>
+        <!-- Eyes -->
+        <circle cx="62" cy="50" r="3.5" fill="#37474f"/>
+        <circle cx="88" cy="50" r="3.5" fill="#37474f"/>
+      </svg>
+      <div style="font-family: 'Caveat', cursive; font-size: 32px; color: #37474f; margin-top: 15px;">
+        Bye Bye, my love! 👋🐻
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        document.getElementById('envelopeScreen').classList.add('hidden');
+        document.getElementById('page1').classList.add('active');
+      }, 700);
+    }
+
+    function nextPage(currentPageNum) {
+      const currentPage = document.getElementById(`page${currentPageNum}`);
+      const nextPage = document.getElementById(`page${currentPageNum + 1}`);
+
+      // Apply Paper Plane Folding Animation
+      currentPage.classList.add('folding');
+
+      setTimeout(() => {
+        currentPage.classList.remove('active', 'folding');
+        if (nextPage) {
+          nextPage.classList.add('active');
+        }
+      }, 1000);
+    }
+
+    function finishStory() {
+      const page4 = document.getElementById('page4');
+      page4.classList.add('folding');
+
+      setTimeout(() => {
+        page4.classList.remove('active', 'folding');
+        document.getElementById('teddyScreen').classList.add('active');
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
